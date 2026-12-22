@@ -22,6 +22,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -282,13 +284,50 @@ private fun ContentMenu(
         LocalHomeCardVersionSettings provides onOpenVersionSettings,
         LocalServerCardQuickPlay provides onQuickPlayServer
     ) {
-        HomeGrid(
-            state = gridState,
-            isVisible = isVisible,
+        Column(
             modifier = modifier
                 .fillMaxSize()
                 .animated(ctx)
-        )
+        ) {
+            HomeGrid(
+                state = gridState,
+                isVisible = isVisible,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            )
+            LarpPlayCard(onLaunchGame = onLaunchGame)
+        }
+    }
+}
+
+/** Larp Launcher: perfil ativo e botão Jogar */
+@Composable
+private fun LarpPlayCard(onLaunchGame: (Version) -> Unit) {
+    val current by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+    val version = current?.takeIf { it.isValid() } ?: return
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp),
+        shape = MaterialTheme.shapes.extraLarge
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = "Perfil ativo", style = MaterialTheme.typography.labelMedium)
+                Text(text = version.getVersionName(), style = MaterialTheme.typography.headlineSmall, maxLines = 1)
+                version.getVersionInfo()?.let { info ->
+                    Text(text = info.getInfoString(), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                }
+            }
+            Button(onClick = { onLaunchGame(version) }) {
+                Text(text = "JOGAR", style = MaterialTheme.typography.titleLarge)
+            }
+        }
     }
 }
 
