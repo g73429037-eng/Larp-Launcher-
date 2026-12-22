@@ -627,7 +627,16 @@ fun ZalithLauncherTheme(
                 ColorThemeType.EMBERMIRE -> embermireDark
                 ColorThemeType.VELVET_ROSE -> velvetRoseDark
                 ColorThemeType.MISTWAVE -> mistwaveDark
-                ColorThemeType.GLACIER -> glacierDark
+                ColorThemeType.GLACIER -> glacierDark.copy(
+                    primary = Color(0xFF8FD8FF), onPrimary = Color(0xFF06283D),
+                    primaryContainer = Color(0xFF1F6F8F), onPrimaryContainer = Color(0xFFF2F7FB),
+                    secondaryContainer = Color(0xFF1F5A78), onSecondaryContainer = Color(0xFFF2F7FB),
+                    background = Color(0xFF0F3550), onBackground = Color(0xFFF2F7FB),
+                    surface = Color(0xFF0F3550), onSurface = Color(0xFFF2F7FB),
+                    surfaceContainerLowest = Color(0xFF0A2638), surfaceContainerLow = Color(0xFF0E2C42),
+                    surfaceContainer = Color(0xFF0E283C), surfaceContainerHigh = Color(0xFF15405C),
+                    surfaceContainerHighest = Color(0xFF1B4B69), outline = Color(0xFF5B87A3), outlineVariant = Color(0xFF36617C)
+                )
                 ColorThemeType.VERDANTFIELD -> verdantFieldDark
                 ColorThemeType.URBAN_ASH -> urbanAshDark
                 ColorThemeType.VERDANT_DAWN -> verdantDawnDark
