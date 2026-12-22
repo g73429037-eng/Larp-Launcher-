@@ -231,6 +231,8 @@ private fun GameActionContent(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         //强制关闭
+        item { RecorderPanel() }
+
         item {
             MenuTextButton(
                 modifier = Modifier.fillMaxWidth(),
