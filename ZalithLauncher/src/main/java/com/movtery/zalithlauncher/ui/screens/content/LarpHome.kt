@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
  *
@@ -207,14 +207,12 @@ private fun LarpHome(
     onDownload: () -> Unit,
     onSettings: () -> Unit,
 ) {
-    val dark = isLauncherInDarkTheme()
-    val bg = if (dark) Color(0xFF0F3550) else Color(0xFFEEF0F4)
-    val card = if (dark) Color(0xD00E283C) else Color(0xE6FFFFFF)
-    val text = if (dark) Color(0xFFF2F7FB) else Color(0xFF1B1B1F)
-    val muted = if (dark) Color(0xFFA9C3D4) else Color(0xFF6D7080)
-    val line = if (dark) Color(0xFF36617C) else Color(0xFFD5D8E0)
-    val inverse = if (dark) Color(0xFF0F2C42) else Color.White
-    val glow = if (dark) Color(0xFF1F6F8F) else Color(0xFFDFE6FF)
+    val bg = Color(0xFFF1F2F7)
+    val card = Color.White
+    val text = Color(0xFF141622)
+    val muted = Color(0xFF70758A)
+    val accent = Color(0xFF3346FF)
+    val soft = Color(0xFFE8EAFF)
     val shape = RoundedCornerShape(28.dp)
 
     val current by VersionsManager.currentVersion.collectAsStateWithLifecycle()
@@ -239,8 +237,7 @@ private fun LarpHome(
                     Triple(R.drawable.ic_package_2_outlined, "Versões", onVersions),
                     Triple(R.drawable.ic_extension_outlined, "Mods", onMods),
                     Triple(R.drawable.ic_download, "Baixar", onDownload),
-                    Triple(R.drawable.ic_settings_filled, "Ajustes", onSettings),
-                    Triple(R.drawable.ic_person_outlined, "Conta", onAccount)
+                    Triple(R.drawable.ic_settings_filled, "Ajustes", onSettings)
                 )
                 items.forEachIndexed { index, (icon, label, action) ->
                     Column(
@@ -252,13 +249,13 @@ private fun LarpHome(
                             modifier = Modifier
                                 .size(width = 44.dp, height = 30.dp)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(if (index == 0) text else Color.Transparent),
+                                .background(if (index == 0) soft else Color.Transparent),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 painter = painterResource(icon),
                                 contentDescription = label,
-                                tint = if (index == 0) inverse else text,
+                                tint = if (index == 0) accent else text,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -267,42 +264,41 @@ private fun LarpHome(
                 }
             }
 
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(shape)
-                    .background(card)
-                    .background(Brush.linearGradient(listOf(Color.Transparent, Color.Transparent, glow), start = Offset(0f, Float.POSITIVE_INFINITY), end = Offset(Float.POSITIVE_INFINITY, 0f)))
+            Column(
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                verticalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(
-                    modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 32.dp, vertical = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                Text(
+                    text = "+  Adicionar conta",
+                    color = text,
+                    fontSize = 16.sp,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(card)
+                        .clickable(onClick = onAccount)
+                        .padding(horizontal = 24.dp, vertical = 14.dp)
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(shape).background(card).padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Text(text = "PERFIL ATIVO", color = muted, fontSize = 13.sp, letterSpacing = 3.sp)
-                    Text(text = version?.getVersionName() ?: "Nenhuma versão", color = text, fontSize = 40.sp, maxLines = 1)
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        version?.getVersionInfo()?.getInfoString()?.split(",")?.forEach { tag ->
-                            Text(
-                                text = tag.trim(),
-                                color = text,
-                                modifier = Modifier.border(1.5.dp, line, CircleShape).padding(horizontal = 18.dp, vertical = 6.dp)
-                            )
-                        }
-                    }
                     Text(
-                        text = if (version != null) "JOGAR" else "INSTALAR",
-                        color = inverse,
-                        fontSize = 24.sp,
-                        letterSpacing = 5.sp,
+                        text = version?.getVersionName() ?: "Nenhuma versão instalada",
+                        color = muted,
+                        fontSize = 19.sp,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f).padding(start = 12.dp)
+                    )
+                    Text(
+                        text = if (version != null) "Iniciar jogo" else "Instalar",
+                        color = Color.White,
+                        fontSize = 19.sp,
                         modifier = Modifier
-                            .clip(CircleShape)
-                            .background(text)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(accent)
                             .clickable { if (version != null) onPlay(version) else onDownload() }
-                            .padding(horizontal = 56.dp, vertical = 14.dp)
+                            .padding(horizontal = 46.dp, vertical = 16.dp)
                     )
                 }
             }
